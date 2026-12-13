@@ -62,7 +62,7 @@ def ora_italia(dt_utc):
 def fred(serie, giorni=200):
     """Serie giornaliera FRED (CSV pubblico, niente chiave). Ritorna [(data, valore)]."""
     da = (date.today() - timedelta(days=giorni)).isoformat()
-    txt = scarica(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={da}")
+    txt = scarica(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={serie}&cosd={da}", timeout=15)
     out = []
     for r in csv.reader(io.StringIO(txt)):
         if len(r) < 2 or not r[0][:1].isdigit():
@@ -71,6 +71,37 @@ def fred(serie, giorni=200):
             out.append((r[0], float(r[1])))
         except ValueError:
             pass
+    if not out:
+        raise ValueError("serie vuota")
+    return out
+
+
+def _tesoro_anno(tipo, anno):
+    url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+           f"{anno}/all?type={tipo}&field_tdr_date_value={anno}&page&_format=csv")
+    out = {}
+    for r in csv.DictReader(io.StringIO(scarica(url))):
+        col = next((k for k in r if k.strip().lower() == "10 yr"), None)
+        try:
+            m, d, y = r["Date"].split("/")
+            out[f"{y}-{m}-{d}"] = float(r[col])
+        except Exception:
+            pass
+    return out
+
+
+def tesoro(cosa):
+    """Riserva per FRED: dati ufficiali del Tesoro USA. cosa = 'reale' oppure 'be' (nominale - reale)."""
+    anni = sorted({date.today().year, (date.today() - timedelta(days=200)).year})
+    reale, nom = {}, {}
+    for a in anni:
+        reale.update(_tesoro_anno("daily_treasury_real_yield_curve", a))
+        if cosa == "be":
+            nom.update(_tesoro_anno("daily_treasury_yield_curve", a))
+    if cosa == "reale":
+        out = sorted(reale.items())
+    else:
+        out = sorted((d, round(nom[d] - reale[d], 2)) for d in reale if d in nom)
     if not out:
         raise ValueError("serie vuota")
     return out
@@ -105,7 +136,7 @@ def yahoo(simbolo):
 # Ogni fattore: fonte principale + riserva, unità, come leggerlo
 FATTORI = [
     dict(id="reale", nome="Rendimento reale 10 anni (TIPS)", corto="Reale 10Y",
-         fonti=[("fred", "DFII10")], unita="%", dec=2, soglia=0.05, segno=-1,
+         fonti=[("fred", "DFII10"), ("tesoro", "reale")], unita="%", dec=2, soglia=0.05, segno=-1,
          su="I rendimenti reali salgono: tenere oro (che non paga interessi) costa di più. Pressione ribassista.",
          giu="I rendimenti reali scendono: l'oro diventa più conveniente da tenere. Spinta rialzista.",
          piatto="Rendimenti reali fermi: nessuna spinta da qui.",
@@ -117,7 +148,7 @@ FATTORI = [
          piatto="Rendimento nominale stabile.",
          nota="Nominale = reale + inflazione attesa. Conta di più capire quale delle due parti si muove."),
     dict(id="breakeven", nome="Inflazione attesa 10 anni (breakeven)", corto="Breakeven 10Y",
-         fonti=[("fred", "T10YIE")], unita="%", dec=2, soglia=0.04, segno=+1,
+         fonti=[("fred", "T10YIE"), ("tesoro", "be")], unita="%", dec=2, soglia=0.04, segno=+1,
          su="Il mercato si aspetta più inflazione: l'oro è visto come difesa. Leggero sostegno.",
          giu="Il mercato si aspetta meno inflazione: un motivo in meno per comprare oro.",
          piatto="Inflazione attesa stabile.",
@@ -153,8 +184,11 @@ def carica_serie(f, demo=False):
     errori = []
     for tipo, cod in f["fonti"]:
         try:
-            s = fred(cod) if tipo == "fred" else yahoo(cod)
-            return s, ("FRED " + cod if tipo == "fred" else "Yahoo " + cod)
+            if tipo == "fred":
+                return fred(cod), "FRED " + cod
+            if tipo == "tesoro":
+                return tesoro(cod), "Tesoro USA (home.treasury.gov)"
+            return yahoo(cod), "Yahoo " + cod
         except Exception as e:
             errori.append(f"{tipo} {cod}: {e}")
     raise RuntimeError("; ".join(errori))
@@ -482,7 +516,7 @@ footer{{color:var(--mut);font-size:13px;padding:30px 0 40px}}
 </div>
 {prob}
 </main>
-<footer class="wrap">Fonti gratuite: FRED (Federal Reserve di St. Louis) per rendimento reale e breakeven, con 1 giorno di ritardo; Yahoo Finance per oro, dollaro, Treasury 10 anni e petrolio, con circa 15 minuti di ritardo; ForexFactory per il calendario. Non è un consiglio di investimento.</footer>
+<footer class="wrap">Fonti gratuite: FRED (Federal Reserve di St. Louis) o Tesoro USA per rendimento reale e breakeven, con 1 giorno di ritardo; Yahoo Finance per oro, dollaro, Treasury 10 anni e petrolio, con circa 15 minuti di ritardo; ForexFactory per il calendario. Non è un consiglio di investimento.</footer>
 </body></html>'''
 
 
