@@ -335,7 +335,9 @@ def card(f, s, fonte, effetto, testo):
     var = []
     for n, et in ((1, "1 giorno"), (5, "1 settimana"), (21, "1 mese")):
         v = variazione(s, n, pct)
-        cls = "" if v is None else ("su" if v > 0 else "giu" if v < 0 else "")
+        # verde = buono per l'oro, rosso = cattivo per l'oro
+        k = (v or 0) * (f["segno"] or 1)
+        cls = "" if not k else ("su" if k > 0 else "giu")
         txt = "–" if v is None else (num(v, 2, True) + "%" if pct else num(v * 100, 0, True) + " pb")
         var.append(f'<span class="{cls}"><small>{et}</small>{txt}</span>')
     badge = {1: ('pro', 'Aiuta l\'oro'), -1: ('contro', 'Pesa sull\'oro'), 0: ('neutro', 'Neutro')}[effetto]
@@ -501,7 +503,7 @@ footer{{color:var(--mut);font-size:13px;padding:30px 0 40px}}
 </div></section>
 <main class="wrap">
 <h2>I fattori che muovono l'oro</h2>
-<p class="intro">Per ognuno: valore di oggi, variazione (pb = punti base, 100 pb = 1%), andamento degli ultimi 3 mesi e cosa significa per l'oro. La lettura usa la variazione dell'ultima settimana.</p>
+<p class="intro">Per ognuno: valore di oggi, variazione (pb = punti base, 100 pb = 1%), andamento degli ultimi 3 mesi e cosa significa per l'oro. Variazioni in verde = buone per l'oro, in rosso = cattive. La lettura usa la variazione dell'ultima settimana.</p>
 <div class="grid">{cards}</div>
 <h2>Eventi USA della settimana</h2>
 <p class="intro">Orari in ora italiana. Nei 5 minuti attorno a questi dati l'oro può muoversi di 10-30 $ in pochi secondi: senza stop è il momento più pericoloso.</p>
