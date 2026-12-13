@@ -1,0 +1,28 @@
+name: Aggiorna pagina macro oro
+on:
+  schedule:
+    - cron: "7,37 * * * 1-5"   # ogni 30 minuti, lun-ven
+    - cron: "7 */6 * * 0,6"    # ogni 6 ore nel weekend
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python macro_oro.py --sito
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+      - uses: actions/deploy-pages@v4

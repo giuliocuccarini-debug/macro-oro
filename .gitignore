@@ -1,0 +1,6 @@
+sito/
+__pycache__/
+*.log
+*.tmp
+calendario_cache.json
+macro_oro.html
