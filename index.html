@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="300">
+<title>Macro oro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120f0a);--ink:light-dark(#15120d,#f3eee4);--mut:light-dark(#5f584c,#b3aa98);
+--gold:#d4a017;--band:light-dark(#15120d,#1d1810);--line:light-dark(#e6e0d4,#2e281e);--card:light-dark(#faf8f3,#1a160f);
+--su:light-dark(#0f7a3d,#4cc47f);--giu:light-dark(#c0331b,#ff6b4d);--pro:light-dark(#0f7a3d,#4cc47f);--contro:light-dark(#c0331b,#ff6b4d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.prezzo,.val{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.top{background:var(--band);color:#f3eee4;padding:28px 0 30px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:end}
+.top h1{font-size:clamp(32px,5vw,52px);color:#fff}
+.top h1.pro{color:#7fe0a5}.top h1.contro{color:#ff8a70}
+.top .sub{color:#d8cfbd;margin:12px 0 0;font-size:17px}
+.top .agg{color:#9d937f;font-size:13px;margin-top:14px}
+.oro{background:var(--gold);color:#1a1405;border-radius:14px;padding:18px 18px 12px}
+.oro .lbl{margin:0;font-weight:600}.oro .prezzo{font-size:clamp(40px,7vw,64px)}
+.oro .spark{height:110px}.oro .line{stroke:#1a1405}.oro .area{fill:rgba(26,20,5,.12)}.oro .dot{fill:#1a1405}
+.oro .src{color:#3d3214}.oro .var span.su,.oro .var span.giu{color:#1a1405}
+.var{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0;font-weight:600;font-variant-numeric:tabular-nums}
+.var small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.su{color:var(--su)}.giu{color:var(--giu)}
+.spark{width:100%;height:70px;display:block;margin:6px 0}
+.line{fill:none;stroke:var(--gold);stroke-width:2}.area{fill:color-mix(in srgb,var(--gold) 14%,transparent)}.dot{fill:var(--gold)}
+main h2{font-size:clamp(26px,3.5vw,36px);margin:36px 0 6px}
+main .intro{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card header{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.card h3{font-size:21px}
+.badge{flex:none;font-size:13px;padding:3px 10px;border-radius:99px;white-space:nowrap;background:var(--line)}
+.card.pro .badge{background:var(--pro);color:#fff}.card.contro .badge{background:var(--contro);color:#fff}
+.val{font-size:40px;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.read{font-weight:600;margin:8px 0 4px}.nota{color:var(--mut);font-size:14px;margin:0}
+.src{color:var(--mut);font-size:13px;margin:8px 0 0}
+.cal{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.cal li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cal .quando b{display:block}.cal .quando span{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.cal li.alto .t::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--giu);margin-right:8px}
+.cal li.medio .t::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-right:8px}
+.cal li.oggi{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.cal li.passato{opacity:.5}
+.cal p{margin:0}.cal .t{font-weight:600}.cal .o{color:var(--mut);font-size:14px}.cal .p{font-size:14px}
+.legenda{color:var(--mut);font-size:14px;margin:10px 0 0}
+.come{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.come div{border-top:3px solid var(--gold);padding-top:8px}.come p{margin:4px 0 0;font-size:15px}
+.prob{margin:20px 0;color:var(--mut);font-size:14px}
+.demo{background:#c0331b;color:#fff;text-align:center;margin:0;padding:6px;font-weight:600}
+footer{color:var(--mut);font-size:13px;padding:30px 0 40px}
+@media(max-width:760px){.top .wrap{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<section class="top"><div class="wrap">
+<div><h1 class="contro">Il vento macro questa settimana soffia contro l&#x27;oro</h1><p class="sub">Contro: US10Y, DXY.</p>
+<p class="agg">Aggiornato il 02/01/2027 alle 14:29 · si aggiorna da solo ogni 30 minuti</p></div>
+<div class="oro"><p class="lbl">Oro, future GC</p><p class="prezzo">$ 3.596,7</p>
+<div class="var"><span class="su"><small>oggi</small>+1,79%</span><span class="giu"><small>settimana</small>-0,61%</span><span class="giu"><small>mese</small>-0,85%</span></div><svg viewBox="0 0 600 120" preserveAspectRatio="none" class="spark" aria-hidden="true"><path d="M0.0,10.6 L9.4,8.2 L18.8,14.3 L28.1,15.2 L37.5,10.5 L46.9,17.6 L56.2,15.1 L65.6,6.0 L75.0,10.0 L84.4,12.0 L93.8,22.7 L103.1,13.1 L112.5,11.4 L121.9,14.7 L131.2,17.4 L140.6,16.2 L150.0,30.0 L159.4,38.1 L168.8,33.4 L178.1,27.8 L187.5,31.4 L196.9,34.5 L206.2,54.9 L215.6,44.0 L225.0,48.5 L234.4,28.1 L243.8,21.8 L253.1,27.8 L262.5,21.7 L271.9,34.7 L281.2,39.3 L290.6,57.0 L300.0,56.8 L309.4,62.0 L318.8,60.3 L328.1,79.1 L337.5,87.8 L346.9,114.0 L356.2,93.0 L365.6,106.8 L375.0,110.9 L384.4,94.9 L393.8,90.8 L403.1,96.7 L412.5,88.7 L421.9,74.6 L431.2,72.7 L440.6,72.5 L450.0,70.6 L459.4,69.9 L468.8,78.5 L478.1,78.8 L487.5,87.2 L496.9,79.7 L506.2,95.0 L515.6,80.2 L525.0,89.0 L534.4,95.4 L543.8,99.8 L553.1,98.1 L562.5,93.8 L571.9,100.5 L581.2,106.5 L590.6,111.2 L600.0,101.5 L600,120 L0,120 Z" class="area"/><path d="M0.0,10.6 L9.4,8.2 L18.8,14.3 L28.1,15.2 L37.5,10.5 L46.9,17.6 L56.2,15.1 L65.6,6.0 L75.0,10.0 L84.4,12.0 L93.8,22.7 L103.1,13.1 L112.5,11.4 L121.9,14.7 L131.2,17.4 L140.6,16.2 L150.0,30.0 L159.4,38.1 L168.8,33.4 L178.1,27.8 L187.5,31.4 L196.9,34.5 L206.2,54.9 L215.6,44.0 L225.0,48.5 L234.4,28.1 L243.8,21.8 L253.1,27.8 L262.5,21.7 L271.9,34.7 L281.2,39.3 L290.6,57.0 L300.0,56.8 L309.4,62.0 L318.8,60.3 L328.1,79.1 L337.5,87.8 L346.9,114.0 L356.2,93.0 L365.6,106.8 L375.0,110.9 L384.4,94.9 L393.8,90.8 L403.1,96.7 L412.5,88.7 L421.9,74.6 L431.2,72.7 L440.6,72.5 L450.0,70.6 L459.4,69.9 L468.8,78.5 L478.1,78.8 L487.5,87.2 L496.9,79.7 L506.2,95.0 L515.6,80.2 L525.0,89.0 L534.4,95.4 L543.8,99.8 L553.1,98.1 L562.5,93.8 L571.9,100.5 L581.2,106.5 L590.6,111.2 L600.0,101.5" class="line" vector-effect="non-scaling-stroke"/><circle cx="600.0" cy="101.5" r="3.5" class="dot"/></svg><p class="src">Yahoo GC=F · ultimi 3 mesi · XAUUSD spot di solito 10-30 $ sotto il future</p></div>
+</div></section>
+<main class="wrap">
+<h2>I fattori che muovono l'oro</h2>
+<p class="intro">Per ognuno: valore di oggi, variazione (pb = punti base, 100 pb = 1%), andamento degli ultimi 3 mesi e cosa significa per l'oro. Variazioni in verde = buone per l'oro, in rosso = cattive. La lettura usa la variazione dell'ultima settimana.</p>
+<div class="grid"><article class="card neutro"><header><h3>Rendimento reale 10 anni (TIPS)</h3></header><p class="read">Dato non disponibile adesso. Riprovo al prossimo aggiornamento.</p></article><article class="card contro">
+<header><h3>Rendimento Treasury USA 10 anni</h3><b class="badge">Pesa sull'oro</b></header>
+<p class="val">5,20%</p>
+<div class="var"><span class="giu"><small>1 giorno</small>+14 pb</span><span class="giu"><small>1 settimana</small>+17 pb</span><span class="giu"><small>1 mese</small>+15 pb</span></div>
+<svg viewBox="0 0 320 70" preserveAspectRatio="none" class="spark" aria-hidden="true"><path d="M0.0,8.2 L5.0,15.1 L10.0,10.2 L15.0,6.0 L20.0,11.1 L25.0,10.2 L30.0,15.8 L35.0,14.2 L40.0,14.7 L45.0,17.5 L50.0,20.8 L55.0,33.2 L60.0,32.1 L65.0,27.4 L70.0,29.7 L75.0,26.2 L80.0,49.8 L85.0,45.5 L90.0,45.8 L95.0,44.9 L100.0,38.5 L105.0,45.4 L110.0,52.7 L115.0,57.0 L120.0,49.9 L125.0,57.0 L130.0,64.0 L135.0,61.3 L140.0,60.7 L145.0,46.1 L150.0,44.3 L155.0,31.5 L160.0,25.2 L165.0,29.2 L170.0,31.5 L175.0,36.0 L180.0,37.7 L185.0,54.8 L190.0,54.1 L195.0,55.8 L200.0,62.7 L205.0,51.9 L210.0,53.5 L215.0,37.4 L220.0,34.8 L225.0,34.8 L230.0,41.4 L235.0,43.6 L240.0,43.6 L245.0,51.8 L250.0,52.7 L255.0,58.4 L260.0,61.3 L265.0,63.8 L270.0,56.9 L275.0,47.6 L280.0,46.6 L285.0,42.8 L290.0,42.7 L295.0,40.6 L300.0,40.6 L305.0,39.6 L310.0,36.2 L315.0,37.2 L320.0,19.6 L320,70 L0,70 Z" class="area"/><path d="M0.0,8.2 L5.0,15.1 L10.0,10.2 L15.0,6.0 L20.0,11.1 L25.0,10.2 L30.0,15.8 L35.0,14.2 L40.0,14.7 L45.0,17.5 L50.0,20.8 L55.0,33.2 L60.0,32.1 L65.0,27.4 L70.0,29.7 L75.0,26.2 L80.0,49.8 L85.0,45.5 L90.0,45.8 L95.0,44.9 L100.0,38.5 L105.0,45.4 L110.0,52.7 L115.0,57.0 L120.0,49.9 L125.0,57.0 L130.0,64.0 L135.0,61.3 L140.0,60.7 L145.0,46.1 L150.0,44.3 L155.0,31.5 L160.0,25.2 L165.0,29.2 L170.0,31.5 L175.0,36.0 L180.0,37.7 L185.0,54.8 L190.0,54.1 L195.0,55.8 L200.0,62.7 L205.0,51.9 L210.0,53.5 L215.0,37.4 L220.0,34.8 L225.0,34.8 L230.0,41.4 L235.0,43.6 L240.0,43.6 L245.0,51.8 L250.0,52.7 L255.0,58.4 L260.0,61.3 L265.0,63.8 L270.0,56.9 L275.0,47.6 L280.0,46.6 L285.0,42.8 L290.0,42.7 L295.0,40.6 L300.0,40.6 L305.0,39.6 L310.0,36.2 L315.0,37.2 L320.0,19.6" class="line" vector-effect="non-scaling-stroke"/><circle cx="320.0" cy="19.6" r="3.5" class="dot"/></svg>
+<p class="read">Il rendimento nominale sale: di solito pesa sull&#x27;oro, soprattutto se sale anche il reale.</p>
+<p class="nota">Nominale = reale + inflazione attesa. Conta di più capire quale delle due parti si muove.</p>
+<p class="src">Dato del 31/12 · Yahoo ^TNX</p>
+</article><article class="card neutro"><header><h3>Inflazione attesa 10 anni (breakeven)</h3></header><p class="read">Dato non disponibile adesso. Riprovo al prossimo aggiornamento.</p></article><article class="card contro">
+<header><h3>Dollaro USA (DXY)</h3><b class="badge">Pesa sull'oro</b></header>
+<p class="val">107,44</p>
+<div class="var"><span class="giu"><small>1 giorno</small>+0,41%</span><span class="giu"><small>1 settimana</small>+1,01%</span><span class="giu"><small>1 mese</small>+2,60%</span></div>
+<svg viewBox="0 0 320 70" preserveAspectRatio="none" class="spark" aria-hidden="true"><path d="M0.0,64.0 L5.0,57.7 L10.0,59.4 L15.0,57.0 L20.0,60.3 L25.0,56.4 L30.0,57.3 L35.0,56.6 L40.0,53.1 L45.0,56.9 L50.0,53.3 L55.0,58.7 L60.0,60.2 L65.0,58.9 L70.0,61.3 L75.0,60.8 L80.0,62.5 L85.0,60.5 L90.0,59.1 L95.0,55.6 L100.0,56.8 L105.0,58.3 L110.0,59.8 L115.0,61.1 L120.0,59.9 L125.0,63.4 L130.0,63.0 L135.0,55.8 L140.0,62.1 L145.0,56.4 L150.0,49.9 L155.0,47.3 L160.0,45.0 L165.0,43.7 L170.0,44.2 L175.0,40.7 L180.0,40.3 L185.0,41.1 L190.0,36.2 L195.0,41.1 L200.0,42.5 L205.0,39.2 L210.0,35.5 L215.0,32.3 L220.0,31.2 L225.0,29.2 L230.0,30.6 L235.0,33.1 L240.0,32.1 L245.0,33.0 L250.0,23.1 L255.0,24.7 L260.0,20.7 L265.0,22.7 L270.0,13.9 L275.0,19.5 L280.0,17.1 L285.0,18.4 L290.0,18.9 L295.0,16.4 L300.0,19.4 L305.0,16.1 L310.0,12.1 L315.0,10.3 L320.0,6.0 L320,70 L0,70 Z" class="area"/><path d="M0.0,64.0 L5.0,57.7 L10.0,59.4 L15.0,57.0 L20.0,60.3 L25.0,56.4 L30.0,57.3 L35.0,56.6 L40.0,53.1 L45.0,56.9 L50.0,53.3 L55.0,58.7 L60.0,60.2 L65.0,58.9 L70.0,61.3 L75.0,60.8 L80.0,62.5 L85.0,60.5 L90.0,59.1 L95.0,55.6 L100.0,56.8 L105.0,58.3 L110.0,59.8 L115.0,61.1 L120.0,59.9 L125.0,63.4 L130.0,63.0 L135.0,55.8 L140.0,62.1 L145.0,56.4 L150.0,49.9 L155.0,47.3 L160.0,45.0 L165.0,43.7 L170.0,44.2 L175.0,40.7 L180.0,40.3 L185.0,41.1 L190.0,36.2 L195.0,41.1 L200.0,42.5 L205.0,39.2 L210.0,35.5 L215.0,32.3 L220.0,31.2 L225.0,29.2 L230.0,30.6 L235.0,33.1 L240.0,32.1 L245.0,33.0 L250.0,23.1 L255.0,24.7 L260.0,20.7 L265.0,22.7 L270.0,13.9 L275.0,19.5 L280.0,17.1 L285.0,18.4 L290.0,18.9 L295.0,16.4 L300.0,19.4 L305.0,16.1 L310.0,12.1 L315.0,10.3 L320.0,6.0" class="line" vector-effect="non-scaling-stroke"/><circle cx="320.0" cy="6.0" r="3.5" class="dot"/></svg>
+<p class="read">Il dollaro si rafforza: l&#x27;oro costa di più per chi compra in altre valute. Pressione ribassista.</p>
+<p class="nota">Relazione inversa forte nel breve periodo, soprattutto nei giorni di dati USA.</p>
+<p class="src">Dato del 31/12 · Yahoo DX-Y.NYB</p>
+</article><article class="card neutro">
+<header><h3>Petrolio WTI</h3><b class="badge">Neutro</b></header>
+<p class="val">$ 80,87</p>
+<div class="var"><span class="su"><small>1 giorno</small>+5,91%</span><span class="giu"><small>1 settimana</small>-0,52%</span><span class="giu"><small>1 mese</small>-6,41%</span></div>
+<svg viewBox="0 0 320 70" preserveAspectRatio="none" class="spark" aria-hidden="true"><path d="M0.0,34.3 L5.0,29.3 L10.0,32.9 L15.0,36.4 L20.0,36.4 L25.0,38.8 L30.0,32.1 L35.0,31.4 L40.0,27.5 L45.0,26.6 L50.0,24.7 L55.0,18.7 L60.0,11.6 L65.0,7.0 L70.0,10.8 L75.0,20.4 L80.0,15.6 L85.0,7.8 L90.0,10.9 L95.0,14.7 L100.0,8.8 L105.0,10.4 L110.0,6.0 L115.0,21.8 L120.0,22.6 L125.0,39.1 L130.0,34.1 L135.0,33.5 L140.0,41.7 L145.0,43.4 L150.0,42.4 L155.0,37.8 L160.0,38.2 L165.0,44.1 L170.0,43.5 L175.0,49.1 L180.0,49.3 L185.0,47.7 L190.0,55.5 L195.0,51.7 L200.0,48.3 L205.0,49.5 L210.0,50.9 L215.0,42.6 L220.0,41.4 L225.0,46.9 L230.0,49.4 L235.0,52.6 L240.0,51.2 L245.0,51.7 L250.0,51.9 L255.0,61.7 L260.0,61.0 L265.0,64.0 L270.0,59.3 L275.0,52.8 L280.0,53.3 L285.0,51.9 L290.0,46.9 L295.0,53.2 L300.0,54.0 L305.0,56.1 L310.0,58.1 L315.0,63.4 L320.0,54.1 L320,70 L0,70 Z" class="area"/><path d="M0.0,34.3 L5.0,29.3 L10.0,32.9 L15.0,36.4 L20.0,36.4 L25.0,38.8 L30.0,32.1 L35.0,31.4 L40.0,27.5 L45.0,26.6 L50.0,24.7 L55.0,18.7 L60.0,11.6 L65.0,7.0 L70.0,10.8 L75.0,20.4 L80.0,15.6 L85.0,7.8 L90.0,10.9 L95.0,14.7 L100.0,8.8 L105.0,10.4 L110.0,6.0 L115.0,21.8 L120.0,22.6 L125.0,39.1 L130.0,34.1 L135.0,33.5 L140.0,41.7 L145.0,43.4 L150.0,42.4 L155.0,37.8 L160.0,38.2 L165.0,44.1 L170.0,43.5 L175.0,49.1 L180.0,49.3 L185.0,47.7 L190.0,55.5 L195.0,51.7 L200.0,48.3 L205.0,49.5 L210.0,50.9 L215.0,42.6 L220.0,41.4 L225.0,46.9 L230.0,49.4 L235.0,52.6 L240.0,51.2 L245.0,51.7 L250.0,51.9 L255.0,61.7 L260.0,61.0 L265.0,64.0 L270.0,59.3 L275.0,52.8 L280.0,53.3 L285.0,51.9 L290.0,46.9 L295.0,53.2 L300.0,54.0 L305.0,56.1 L310.0,58.1 L315.0,63.4 L320.0,54.1" class="line" vector-effect="non-scaling-stroke"/><circle cx="320.0" cy="54.1" r="3.5" class="dot"/></svg>
+<p class="read">Petrolio stabile.</p>
+<p class="nota">Effetto indiretto, passa dall&#x27;inflazione attesa. Pesa meno di dollaro e rendimenti.</p>
+<p class="src">Dato del 31/12 · Yahoo CL=F</p>
+</article><article class="card neutro">
+<header><h3>Petrolio Brent</h3><b class="badge">Come il WTI</b></header>
+<p class="val">$ 90,33</p>
+<div class="var"><span class="su"><small>1 giorno</small>+3,79%</span><span class="giu"><small>1 settimana</small>-0,35%</span><span class="giu"><small>1 mese</small>-4,71%</span></div>
+<svg viewBox="0 0 320 70" preserveAspectRatio="none" class="spark" aria-hidden="true"><path d="M0.0,29.7 L5.0,31.8 L10.0,31.9 L15.0,35.1 L20.0,34.7 L25.0,35.3 L30.0,28.5 L35.0,27.7 L40.0,24.5 L45.0,26.1 L50.0,25.5 L55.0,25.7 L60.0,19.1 L65.0,19.6 L70.0,20.9 L75.0,20.8 L80.0,13.5 L85.0,7.5 L90.0,9.1 L95.0,12.3 L100.0,9.9 L105.0,10.6 L110.0,6.0 L115.0,27.7 L120.0,29.6 L125.0,44.7 L130.0,38.6 L135.0,38.5 L140.0,48.2 L145.0,50.0 L150.0,47.9 L155.0,42.7 L160.0,42.7 L165.0,48.4 L170.0,47.2 L175.0,49.2 L180.0,49.2 L185.0,48.2 L190.0,53.6 L195.0,50.2 L200.0,44.8 L205.0,43.4 L210.0,43.0 L215.0,44.4 L220.0,43.5 L225.0,47.6 L230.0,49.8 L235.0,52.7 L240.0,51.2 L245.0,53.0 L250.0,52.2 L255.0,61.3 L260.0,61.3 L265.0,64.0 L270.0,58.9 L275.0,53.1 L280.0,52.5 L285.0,51.5 L290.0,45.9 L295.0,51.4 L300.0,51.2 L305.0,52.3 L310.0,53.6 L315.0,57.5 L320.0,52.0 L320,70 L0,70 Z" class="area"/><path d="M0.0,29.7 L5.0,31.8 L10.0,31.9 L15.0,35.1 L20.0,34.7 L25.0,35.3 L30.0,28.5 L35.0,27.7 L40.0,24.5 L45.0,26.1 L50.0,25.5 L55.0,25.7 L60.0,19.1 L65.0,19.6 L70.0,20.9 L75.0,20.8 L80.0,13.5 L85.0,7.5 L90.0,9.1 L95.0,12.3 L100.0,9.9 L105.0,10.6 L110.0,6.0 L115.0,27.7 L120.0,29.6 L125.0,44.7 L130.0,38.6 L135.0,38.5 L140.0,48.2 L145.0,50.0 L150.0,47.9 L155.0,42.7 L160.0,42.7 L165.0,48.4 L170.0,47.2 L175.0,49.2 L180.0,49.2 L185.0,48.2 L190.0,53.6 L195.0,50.2 L200.0,44.8 L205.0,43.4 L210.0,43.0 L215.0,44.4 L220.0,43.5 L225.0,47.6 L230.0,49.8 L235.0,52.7 L240.0,51.2 L245.0,53.0 L250.0,52.2 L255.0,61.3 L260.0,61.3 L265.0,64.0 L270.0,58.9 L275.0,53.1 L280.0,52.5 L285.0,51.5 L290.0,45.9 L295.0,51.4 L300.0,51.2 L305.0,52.3 L310.0,53.6 L315.0,57.5 L320.0,52.0" class="line" vector-effect="non-scaling-stroke"/><circle cx="320.0" cy="52.0" r="3.5" class="dot"/></svg>
+<p class="read">Brent stabile.</p>
+<p class="nota">Il riferimento europeo. Si muove quasi sempre insieme al WTI.</p>
+<p class="src">Dato del 31/12 · Yahoo BZ=F</p>
+</article></div>
+<h2>Eventi USA della settimana</h2>
+<p class="intro">Orari in ora italiana. Nei 5 minuti attorno a questi dati l'oro può muoversi di 10-30 $ in pochi secondi: senza stop è il momento più pericoloso.</p>
+<ul class="cal"><li class="medio passato"><div class="quando"><b>Lun 28/12</b><span>15:30</span></div>
+<div class="cosa"><p class="t">President Trump Speaks</p><p class="o">President Trump Speaks</p>
+</div></li><li class="alto passato"><div class="quando"><b>Mer 30/12</b><span>20:00</span></div>
+<div class="cosa"><p class="t">Verbali riunione Fed</p><p class="o">FOMC Meeting Minutes</p>
+<p class="p">Possono cambiare le attese sui tagli.</p></div></li><li class="medio oggi"><div class="quando"><b>Sab 02/01</b><span>15:00</span></div>
+<div class="cosa"><p class="t">President Trump Speaks</p><p class="o">President Trump Speaks</p>
+</div></li></ul>
+<p class="legenda">Pallino rosso = impatto alto · pallino oro = impatto medio · in evidenza = oggi · sbiaditi = già usciti. Fonte: ForexFactory.</p>
+<h2>Come leggerla in 30 secondi</h2>
+<div class="come">
+<div><b>1. Guarda il titolo in alto</b><p>Riassume reale, nominale, breakeven, dollaro e petrolio della settimana. Reale e dollaro contano il doppio.</p></div>
+<div><b>2. Reale e dollaro insieme</b><p>Se scendono tutti e due, il vento è a favore dei long. Se salgono tutti e due, attenzione ai long.</p></div>
+<div><b>3. Il calendario prima di entrare</b><p>Prima di un CPI, NFP o Fed meglio essere flat o con stop. Le zone tecniche saltano facilmente.</p></div>
+<div><b>4. Macro = direzione, non ingresso</b><p>La macro dice da che parte soffia il vento per giorni o settimane. L'ingresso lo decidono i livelli sul grafico.</p></div>
+</div>
+<details class="prob"><summary>Alcuni dati non sono arrivati</summary><ul><li>Rendimento reale 10 anni (TIPS): fred DFII10: The read operation timed out; tesoro reale: HTTP Error 404: Not Found</li><li>Inflazione attesa 10 anni (breakeven): fred T10YIE: The read operation timed out; tesoro be: HTTP Error 404: Not Found</li></ul></details>
+</main>
+<footer class="wrap">Fonti gratuite: FRED (Federal Reserve di St. Louis) o Tesoro USA per rendimento reale e breakeven, con 1 giorno di ritardo; Yahoo Finance per oro, dollaro, Treasury 10 anni e petrolio, con circa 15 minuti di ritardo; ForexFactory per il calendario. Non è un consiglio di investimento.</footer>
+</body></html>
